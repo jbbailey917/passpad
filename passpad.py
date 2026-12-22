@@ -12,7 +12,7 @@ Needs Python 3.9+ and nothing else. Data lives in ~/Passpad:
 There is no password: anyone who can reach the address can use it. By default
 that is only your tailnet. Don't pass --host 0.0.0.0 on a network you don't trust.
 """
-import argparse, asyncio, base64, hashlib, http.client, ipaddress, json, os, shutil, signal
+import argparse, asyncio, base64, contextlib, hashlib, http.client, ipaddress, json, os, shutil, signal
 import socket, struct, subprocess, sys, uuid
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
@@ -199,6 +199,19 @@ class App:
             await w.drain()
         except (OSError, asyncio.IncompleteReadError, asyncio.LimitOverrunError,
                 ValueError, KeyError, TypeError):
+            pass
+        finally:
+            await self.finish(r, w)
+
+    async def finish(self, r, w):
+        """Say we're done, then wait for the other side to hang up. Closing first leaves the
+        end of a download to the kernel, and some hosts drop packets of a closed socket."""
+        try:
+            w.write_eof()
+            async with asyncio.timeout(120) if hasattr(asyncio, "timeout") else contextlib.nullcontext():
+                while await r.read(CHUNK):
+                    pass
+        except (OSError, RuntimeError, TimeoutError):
             pass
         finally:
             w.close()
