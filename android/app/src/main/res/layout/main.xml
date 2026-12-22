@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:paddingStart="@dimen/gap" android:paddingEnd="@dimen/gap" android:paddingBottom="@dimen/gap">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <TextView android:id="@+id/state" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:paddingStart="4dp" android:paddingEnd="4dp" android:drawableStart="@drawable/dot" android:drawablePadding="8dp"
+            android:accessibilityLiveRegion="polite" android:textColor="@color/dim" android:textSize="14sp" />
+        <ImageButton android:id="@+id/server" android:layout_width="48dp" android:layout_height="48dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="@string/server"
+            android:src="@drawable/ic_settings" android:tint="@color/dim" />
+    </LinearLayout>
+
+    <io.github.jbbailey917.passpad.PadEditText android:id="@+id/text"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="3"
+        android:background="@drawable/box" android:gravity="top|start" android:hint="@string/type_here"
+        android:importantForAutofill="no" android:inputType="textMultiLine|textCapSentences|textAutoCorrect"
+        android:padding="14dp" android:scrollbars="vertical" android:textColor="@color/ink" android:textColorHint="@color/dim" android:textSize="17sp" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp">
+        <TextView android:id="@+id/copy" style="@style/Button" android:text="@string/copy" />
+        <TextView android:id="@+id/clear" style="@style/Button" android:layout_marginStart="8dp" android:text="@string/clear" />
+        <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+        <TextView android:id="@+id/add" style="@style/Button" android:background="@drawable/button_main" android:text="@string/add" android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+    <FrameLayout android:id="@+id/bottom" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="2"
+        android:layout_marginTop="10dp" android:background="@drawable/box">
+        <ListView android:id="@+id/files" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:divider="@color/line" android:dividerHeight="1dp" />
+        <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:padding="14dp" android:text="@string/empty" android:textColor="@color/dim" android:textSize="15sp" />
+    </FrameLayout>
+</LinearLayout>

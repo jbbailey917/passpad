@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#161A19</color>
+    <color name="box">#1F2523</color>
+    <color name="ink">#E6ECEA</color>
+    <color name="dim">#94A29D</color>
+    <color name="line">#333C39</color>
+    <color name="go">#5CC7AB</color>
+    <color name="bad">#FF9A8F</color>
+    <style name="App" parent="Base">
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#F3F5F4</color>
+    <color name="box">#FFFFFF</color>
+    <color name="ink">#17201D</color>
+    <color name="dim">#5C6965</color>
+    <color name="line">#D5DCD9</color>
+    <color name="go">#1D6F5C</color>
+    <color name="bad">#B3261E</color>
+    <color name="icon_bg">#0F4F41</color>
+    <dimen name="gap">12dp</dimen>
+    <item name="address" type="id" />
+
+    <style name="Base" parent="android:Theme.DeviceDefault.DayNight">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:colorAccent">@color/go</item>
+    </style>
+    <style name="App" parent="Base">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+    <style name="Button" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">18dp</item>
+        <item name="android:background">@drawable/button</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <string name="app_name">Passpad</string>
+    <string name="type_here">Type here. It shows up on your other devices as you type.</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
+    <string name="clear">Clear</string>
+    <string name="undo">Undo</string>
+    <string name="add">Add files</string>
+    <string name="empty">No files yet. Add some here, or share them to Passpad from any app.</string>
+    <string name="no_server">Not set up</string>
+    <string name="live">Live on %1$s</string>
+    <string name="connecting">Connecting to %1$s…</string>
+    <string name="offline">Can\'t reach %1$s. Is Tailscale on?</string>
+    <string name="server">Change server</string>
+    <string name="server_title">Your Passpad server</string>
+    <string name="server_help">The machine name or Tailscale address where Passpad runs.</string>
+    <string name="server_hint">machine-name:8765</string>
+    <string name="server_bad">That isn\'t a valid address</string>
+    <string name="need_server">Set your server first, then share again</string>
+    <string name="connect">Connect</string>
+    <string name="delete">Delete</string>
+    <string name="delete_ask">Delete %1$s for everyone?</string>
+    <string name="delete_name">Delete %1$s</string>
+    <string name="cancel_name">Cancel %1$s</string>
+    <string name="failed">Didn\'t work. Try again.</string>
+    <string name="disk_full">The server\'s disk is full</string>
+    <string name="saved_size">%1$s · saved, tap to open</string>
+    <string name="saved_to">Saved to Downloads/Passpad</string>
+    <string name="sent">Sent to Passpad</string>
+    <string name="no_app">No app here can open that. It\'s in Downloads/Passpad.</string>
+    <string name="and_more">and %1$d more</string>
+    <string name="channel_progress">Transfer progress</string>
+    <string name="channel_done">Finished transfers</string>
+</resources>

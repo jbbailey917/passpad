@@ -120,6 +120,10 @@ class App:
         if "c" in m:
             cid = str(m["c"])[:64]
             old = self.clients.get(cid)
+            if old and m.get("new"):  # the app restarted; give it a full copy
+                if old.writer:
+                    old.writer.transport.abort()
+                old.writer = old = None
             if old:
                 writer, old.writer = old.writer, client.writer
                 if writer:
@@ -224,6 +228,8 @@ class App:
             return self.reply(w, "200 OK", PAGE.encode(), "text/html; charset=utf-8")
         if path == "/icon.svg":
             return self.reply(w, "200 OK", ICON.encode(), "image/svg+xml")
+        if path in PNG:
+            return self.reply(w, "200 OK", PNG[path], "image/png")
         if path == "/manifest.json":
             return self.reply(w, "200 OK", MANIFEST.encode(), "application/manifest+json")
         if path.startswith("/f/"):
@@ -336,16 +342,74 @@ def good_host(host):
 
 
 # ---------- page ----------
-ICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" '
-        'fill="#1d6f5c"/><path d="M16 20h32M16 32h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/>'
-        '<path d="M43 28v18" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/></svg>')
+ICON = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 16 76 76"><rect x="16" y="16" width="76" height="76" rx="17" fill="#0f4f41"/><g fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M46 33h12a16.5 16.5 0 0 1 0 33H46" stroke="#fbf7ec"/><path d="M33.5 33v42" stroke="#ff7a52"/></g></svg>'''
+PNG = {  # full-bleed, for home screens (iPhones ignore the SVG)
+    "/icon-180.png": base64.b64decode(
+    "iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAYFBMVEX79+z49erw7+Tl6NzV3NDF0cW8yr6zxLisv7Okua2Xr6ODopZtkoVchX"
+    "hPfG//elL8elLgdVB2YUhQW0VOWkZEdWc7Z1cwVUMuZVcsZFYmX1EeWUwfVEQSUUMUT0IPT0HvRLYMAAADcUlEQVR42u3ca3fiIBAGYHLRJiEX"
+    "4zZqoMj//5d1T3e7rYJVUGZy9p2v+fIczoQAGUbYBYYAGmiggQYaaKCBBhpooIEGGmiggQYaaKCBBhpooIEGOjX6uN8f3U/0wRtKE6KP23EzDJ"
+    "tx+3b+ZNcU4moUq1p2MwH6dRz+xLj99sA0mbgpyrrTadHbzfAvvqr1StweedWZdOjXr+Zv6krcF4XUidDH8Zt52HzmdSfujlyqJOjtcBafQ10K"
+    "EcI2CdDjOXr8O3GIsCinp6OPm3P0sP940orQaMyT0W8X5uH144kMRoty91z0/hL9Kxot8o4I3YqYaGnQUxRaSBJ02JT35XUkQcflR9BYx6PNOr"
+    "k6Hm1VZIJkHQHa6ipOnR8I0KcppMpj1KWhQJ8yezf1vuhaWZWPnEIehf4xVLu+sr+ZeKJ/u5v8MQmSEn16Zb27SckXfXplPcmdK8Zoq+v4oU6O"
+    "9i1mc80a7VmtSN5o91gXhjfaOvO6Z47WrjmkZo62UxbzKhKhbeMY6o47WuURyyYqtGuoS/bo2ZHVijvarsOTmg7dhn8U6dBz+ExNh3ac8qz4oy"
+    "/38AV/9OWyKeePdryJhj3a8YdJs0f3l+h5iSOtlpjTeoHojP/s0SxxylsHr03p0OZyG/DCHj2Fb13o0DL8ryIZ2hThp9RkaMf3MDfc0Y4aojX3"
+    "jW0fcwRJhDZlzI8XIrTr3LRkfpbnOsq744CaBK2c9ZIH1mjnQe/tcwcJ2lMx2XNGz+6fcivLGN156n87vmjl+Yt410CnRWvpK7POJqbogyweVD"
+    "uRCK17ea3KutAUaNU2deWL9eqH4vust+nRc5WJlPVij0B3UQVMp5nDpEf3ccMsSpW+xE1FjnNxsOnRdWRR3kRQtqnz5OZ4dBeXG7vFVaqLcqYp"
+    "+m4izJVe3J2ALKy2njSnIy66RKNV2Kclb42lQ9uQ4umsVgnubl1BH+6eqLNmTnJL7trao7v3Zl/cFbkHrfLa29O6qCdrLQe03d10AaN4aXfGWi"
+    "7oE1tWa29UdSPbSVmb+GLwM37JAQ000EAD/Z+j/VewGaP9l905d1LxthXgjPY3cGCM9rfK4Nxox9+UhHN3IG/7F9YtjbyNdlj3YfK3NFpq8yi0"
+    "6QIaaKCBBhpooIEGGmiggQYaaKCBBhpooIEGGmiggQb66fEO0X1dOZngMP8AAAAASUVORK5CYII="),
+    "/icon-512.png": base64.b64decode(
+    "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"
+    "lMXfIAAAAASUVORK5CYII="),
+}
 MANIFEST = json.dumps({"name": "Passpad", "short_name": "Passpad", "start_url": "/", "display": "standalone",
                        "background_color": "#161a19", "theme_color": "#161a19",
-                       "icons": [{"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml"}]})
+                       "icons": [
+                           {"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml"},
+                           {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]})
 PAGE = r"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
-<title>Passpad</title><link rel="icon" href="/icon.svg"><link rel="manifest" href="/manifest.json">
+<title>Passpad</title><link rel="icon" href="/icon.svg"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-title" content="Passpad">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#161a19);--box:light-dark(#fff,#1f2523);
 --ink:light-dark(#17201d,#e6ecea);--dim:light-dark(#5c6965,#94a29d);--line:light-dark(#d5dcd9,#333c39);--go:light-dark(#1d6f5c,#5cc7ab)}

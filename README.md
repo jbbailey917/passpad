@@ -16,13 +16,31 @@ docker compose up -d --build
 docker compose logs     # prints the address to open
 ```
 
-Open `http://<machine-name>:8765` on each device. On Android, use Chrome's menu
-and **Add to Home screen**.
+Open `http://<machine-name>:8765` on each device. On an iPhone or iPad, use Safari's
+share button and **Add to Home Screen**. On Android, use the app below.
 
 The text is in `data/text.txt` and the files are in `data/files/`. Anything you
 put in that folder shows up in the list. Other settings are in `.env.example`.
 
 Update: `git pull && docker compose up -d --build`
+
+## Android app
+
+A native app in `android/`, for Android 10 and later. It does what the website
+does, plus: share text or files to Passpad from any app, keep transfers running
+in the background, and save downloads to `Downloads/Passpad`. What you type
+offline is kept and merged when you reconnect.
+
+```bash
+cd android
+./gradlew testDebugUnitTest   # runs the app's code against passpad.py
+./gradlew assembleRelease     # app/build/outputs/apk/release/
+```
+
+You need JDK 17 or later and the Android SDK. To sign releases, create
+`android/keystore.properties` with `storeFile`, `storePassword`, `keyAlias` and
+`keyPassword`. It and the key are ignored by git. Raise `versionCode` for every
+release, and always sign with the same key or phones will refuse the update.
 
 ## Run without Docker
 
