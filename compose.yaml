@@ -1,0 +1,18 @@
+services:
+  passpad:
+    build: .
+    image: passpad
+    container_name: passpad
+    # Host networking: Passpad listens on PASSPAD_HOST only, and Docker keeps
+    # restarting it until that address exists (e.g. Tailscale is slow at boot).
+    network_mode: host
+    restart: unless-stopped
+    user: "${PUID:-1000}:${PGID:-1000}"
+    environment:
+      PASSPAD_HOST: "${PASSPAD_HOST:?set it in .env, see README}"
+      PASSPAD_PORT: "${PASSPAD_PORT:-8765}"
+    volumes:
+      - ./data:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
